@@ -1,0 +1,65 @@
+﻿@*
+    Reference List:
+    1. Microsoft (June 8-12, 2026). Part 4, add a model to an ASP.NET Core MVC app.
+       [Online]. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-model
+       [Accessed 07 May 2026]
+
+    2. OpenAI (2023). ChatGPT (Mar 14 version) [Large language model].
+       https://chat.openai.com/chat
+       [Accessed 07 May 2026]
+*@
+
+@* Code Attribution:
+    This Razor view was made to provide a confirmation interface for deleting
+    booking records which follows standard ASP.NET Core MVC scaffolding
+    for delete operations, with layout and styling which was implemented
+    through standard Bootstrap classes and Razor helper methods shown by
+    Microsoft documentation and helped by OpenAI's ChatGPT.
+*@
+
+@model CLDV6211_POE_EventEase.Models.Booking
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Booking</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.BookingStartTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.BookingStartTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.BookingEndTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.BookingEndTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Venue)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Venue.VenueName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Event)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Event.EventId)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.BookingId" />
+    
+        <input type="submit" value="Delete" class="btn btn-danger" style="border-radius: 20px; padding: 8px 25px;" /> |
+        <a asp-action="Index" style="color: darkblue; text-decoration: none; font-weight: bold;">Return</a>
+    </form>
+</div>

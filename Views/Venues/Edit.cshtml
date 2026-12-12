@@ -1,0 +1,55 @@
+﻿@model CLDV6211_POE_EventEase.Models.Venue
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+<h4>Venue</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="VenueId" />
+            <input type="hidden" asp-for="ImageUrl" />
+            <input type="hidden" asp-for="VenueImageUploads" />
+
+            <div class="form-group">
+                <label asp-for="VenueName" class="control-label"></label>
+                <input asp-for="VenueName" class="form-control" />
+                <span asp-validation-for="VenueName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VenueLocation" class="control-label"></label>
+                <input asp-for="VenueLocation" class="form-control" />
+                <span asp-validation-for="VenueLocation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VenueCapacity" class="control-label"></label>
+                <input asp-for="VenueCapacity" class="form-control" />
+                <span asp-validation-for="VenueCapacity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">Update Venue Image</label>
+                <input type="file" name="imageFile" class="form-control" />
+                <span asp-validation-for="VenueImageUploads" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Return</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5">
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm border"
+         style="background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)),
+        url('https://d36tnp772eyphs.cloudfront.net/blogs/1/2011/05/maldives-1200x853.jpg');
+        background-size: cover; background-position: center;">
+        <div class="container-fluid py-5 text-center">
+            <h1 class="display-5 fw-bold text-dark">Welcome to EventEase</h1>
+            <p class="fs-4 text-secondary">Makes Booking Easy <br/> Prevents Booking Conflicts <br/> Very Secure</p>
+            
+        </div>
+    </div>
+
+    <div class="row align-items-md-stretch">
+        <div class="col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow">
+                <h3>Venues</h3>
+                <p>Add any new preferred venues.</p>
+                <a class="btn btn-outline-primary" asp-controller="Venues" asp-action="Index">Add Venues</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow">
+                <h3>Events</h3>
+                <p>Add any events for the available venues.</p>
+                <a class="btn btn-outline-primary" asp-controller="Events" asp-action="Index">Add Events</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="h-100 p-4 bg-white border rounded-3 shadow">
+                <h3>Bookings</h3>
+                <p>Make new bookings and use our new search bar to find any specific booking IDs or event names quicker.</p>
+                <a class="btn btn-outline-primary" asp-controller="Bookings" asp-action="Index">Make Bookings</a>
+            </div>
+        </div>
+    </div>
+</div>

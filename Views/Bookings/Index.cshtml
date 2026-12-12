@@ -1,0 +1,80 @@
+﻿@*
+Reference List:
+
+1.OpenAI. (2023). ChatGPT (Mar 14 version) [Large language model].
+  https://chat.openai.com/chat
+  [Accessed 07 May 2026]
+
+2.TutorialsPoint (16 Jan, 2018) ASP.NET - Error Handling, 16 January.
+  [Online].Available at: https://www.youtube.com/watch?v=dHzq7c_FjXw
+  [Accessed: 07 May 2026]
+
+3.Just Pick and Learn (30 Oct, 2023) Part-17: How to implement search
+  functionality in asp.net core MVC | Asp.net core MVC 7.0 project, 30 October.
+  [Online].Available at: https://www.youtube.com/watch?v=gFGl_UGejsM
+  [Accessed: 07 May 2026]
+*@
+
+@* Code Attribution:
+    This Razor view was structured in order for it to provide a user-friendly interface for managing bookings.
+    Implementing a search functionality and responsive table layout follows the
+    standard ASP.NET Core MVC also shown in the Microsoft documentation
+    and the community tutorials also with styling and layout refinements which were helped by
+    OpenAI's ChatGPT.
+*@
+
+@model IEnumerable<CLDV6211_POE_EventEase.Models.Booking>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Bookings</h1>
+
+<p>
+    <a asp-action="Create" class="btn text-white" style="background-color: hotpink; border-radius: 20px; padding: 8px 20px;">Make A Booking</a>
+</p>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <form asp-action="Index" method="get" class="d-flex align-items-center">
+            <input type="text" name="searchString" class="form-control me-2"
+                   placeholder="Search Event, Venue, or ID..."
+                   value="@ViewData["CurrentFilter"]" style="border-radius: 5px;" />
+            
+            <button type="submit" class="btn text-white me-2" style="background-color: hotpink; border-radius: 20px; padding: 5px 25px;">Search</button>
+            
+            <a asp-action="Index" class="btn text-white" style="background-color: darkblue; border-radius: 5px; padding: 5px 15px;">Reset</a>
+        </form>
+    </div>
+</div>
+
+<table class="table mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Booking Start Time</th>
+            <th>Booking End Time</th>
+            <th>Venue</th>
+            <th>Event</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BookingStartTime</td>
+                <td>@item.BookingEndTime</td>
+                <td>@(item.Venue?.VenueName ?? item.VenueId.ToString())</td>
+                <td>@(item.Event?.EventName ?? item.EventId.ToString())</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.BookingId" style="color: green; text-decoration: none; font-weight: bold;">Edit</a>
+                    <span style="color: #666;">|</span>
+                    <a asp-action="Details" asp-route-id="@item.BookingId" style="color: darkblue; text-decoration: none; font-weight: bold;">Details</a>
+                    <span style="color: #666;">|</span>
+                    <a asp-action="Delete" asp-route-id="@item.BookingId" style="color: darkred; text-decoration: none; font-weight: bold;">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

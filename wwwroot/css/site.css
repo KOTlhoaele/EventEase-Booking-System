@@ -1,0 +1,134 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: aliceblue;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* this is for the navigation bar*/
+.navbar {
+    background-color: #4a0e2e !important; /* This is a very dark pink */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+    padding: 1rem; /* Adds a bit of height to make it look less cramped */
+}
+
+.navbar-brand, .nav-link {
+    color: aliceblue !important;
+    font-weight: 500;
+}
+
+    .nav-link:hover {
+        color: lightpink !important; 
+    }
+
+
+h1 {
+    color: darkblue; 
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+
+h3 {
+    color: darkblue;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+h4 {
+    color: darkblue;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+
+p {
+    color: black;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+/* this is for the tables */
+.table {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(74, 14, 46, 0.1); /* Dark pink shadow */
+    border: none;
+}
+
+    /* The header row of the table */
+    .table thead {
+        background-color: pink;
+        color: white;
+    }
+
+    
+    .table th, .table td {
+        padding: 18px 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #fce4ec;
+    }
+
+    /* Table Row Hover */
+    .table tbody tr:hover {
+        background-color: lightpink;
+        transition: 0.2s;
+    }
+
+    /*  this is the action links (Edit | Details | Delete)*/
+    .table td a {
+        text-decoration: none;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+        .table td a[href*="Edit"] {
+            color: darkgreen;
+        }
+
+        .table td a[href*="Details"] {
+            color: darkblue;
+        }
+
+        .table td a[href*="Delete"] {
+            color: darkred;
+        }
+
+/* buttons*/
+.btn-primary {
+    background-color: hotpink;
+    border-color: darkblue;
+    padding: 8px 24px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+
+    .btn-primary:hover {
+        background-color: deeppink;
+    }
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    line-height: 60px;
+    background-color: white;
+    border-top: 1px solid #fce4ec;
+    
+}
